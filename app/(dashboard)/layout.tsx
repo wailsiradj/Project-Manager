@@ -8,18 +8,18 @@ export default function DashboardLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="flex h-screen bg-[var(--background)] overflow-hidden transition-colors duration-300">
+        <div className="flex min-h-screen bg-[var(--background)] overflow-hidden transition-colors duration-300">
             {/* Sidebar - Desktop Only */}
             <aside className="hidden lg:block w-72 flex-shrink-0 h-full">
                 <Sidebar title="SonaTrack" />
             </aside>
 
             {/* Main Content Area */}
-            <main className="flex-1 overflow-y-auto relative flex flex-col min-w-0">
+            <main className="flex-1 overflow-y-auto overflow-x-hidden relative flex flex-col min-w-0 w-full">
                 {/* Subtle background glow for SonaTrack aesthetic */}
                 <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
 
-                <div className="p-4 lg:p-8 max-w-7xl mx-auto relative flex-1 flex flex-col w-full">
+                <div className="p-4 lg:p-8 max-w-7xl w-full mx-auto relative flex-1 flex flex-col">
                     <header className="flex items-center justify-between mb-8 shrink-0">
                         <div className="flex items-center gap-3">
                             <MobileNav />

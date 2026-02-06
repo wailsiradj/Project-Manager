@@ -33,7 +33,7 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[var(--background)] p-4 transition-colors duration-300">
+        <div className="min-h-screen flex items-center justify-center bg-[var(--background)] p-4 transition-colors duration-300 overflow-x-hidden">
             <div className="absolute top-8 right-8">
                 <ThemeToggle />
             </div>
