@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* SonaTrack Primary Palette */
+  --color-sona-blue: #0f172a;
+  --color-sona-gold: #fbbf24;
+  --color-sona-accent: #3b82f6;
+
+  /* Soft UI v2 Tokens */
+  --color-bg-soft: #f1f5f9;
+  --color-card-soft: #ffffff;
+  --color-text-main: #0f172a;
+  --color-text-muted: #475569;
+
+  /* Dark Mode Tokens */
+  --color-dark-bg: #0f172a;
+  --color-dark-card: #1e293b;
+  --color-dark-text: #f8fafc;
+  --color-dark-muted: #94a3b8;
+
+  --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  --shadow-soft-lg: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+  --shadow-dark: 0 10px 40px -10px rgba(0, 0, 0, 0.3);
+
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-bg-soft);
+    --foreground: var(--color-text-main);
+    --card: var(--color-card-soft);
+    --muted: var(--color-text-muted);
+    --border: #e2e8f0;
+    --chart-grid: #e2e8f0;
+    --chart-text: #64748b;
+  }
+
+  .dark {
+    --background: var(--color-dark-bg);
+    --foreground: var(--color-dark-text);
+    --card: var(--color-dark-card);
+    --muted: var(--color-dark-muted);
+    --border: #334155;
+    --chart-grid: #334155;
+    --chart-text: #94a3b8;
+  }
+
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] selection:bg-blue-100 transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .soft-card {
+    @apply bg-[var(--card)] rounded-2xl border border-black/5 dark:border-white/5 shadow-soft dark:shadow-dark transition-all duration-300 hover:scale-[1.005];
+  }
+
+  .glass-panel {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-r border-black/5 dark:border-white/5 shadow-soft transition-colors duration-300;
+  }
+
+  .sona-button-primary {
+    @apply bg-blue-600 dark:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-blue-700 dark:hover:bg-blue-400 transition-all active:scale-95;
+  }
+
+  .sona-input {
+    @apply w-full bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-transparent px-4 py-3 focus:border-blue-500/30 focus:bg-white dark:focus:bg-slate-800 outline-none text-sm font-medium transition-all dark:text-white;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(203 213 225);
+    border-radius: 3px;
+  }
+
+  .dark .scrollbar-thin {
+    scrollbar-color: rgb(51 65 85) transparent;
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(51 65 85);
+  }
+}
