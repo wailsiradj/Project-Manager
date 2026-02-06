@@ -6,10 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
-  },
-  "prisma": {
-    "seed": "node prisma/seed.js"
+    "lint": "eslint",
+    "reset-db": "node scripts/reset-db.js",
+    "create-admin": "node scripts/create-admin.js",
+    "db:studio": "prisma studio",
+    "db:shell": "docker exec -it project-manager-db-1 psql -U postgres -d geststock"
   },
   "dependencies": {
     "@prisma/client": "^6.19.2",

@@ -29,8 +29,8 @@ export default async function MaterialsPage() {
         <div className="space-y-10 font-sans pb-10 animate-in fade-in duration-700">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">Logistics / Supply Chain</h1>
-                    <h2 className="text-3xl font-black text-[var(--foreground)] tracking-tight">Material Nodes</h2>
+                    <h1 className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">Logistique / Chaîne d'Approvisionnement</h1>
+                    <h2 className="text-3xl font-black text-[var(--foreground)] tracking-tight">Nœuds Matériels</h2>
                 </div>
             </div>
 
@@ -40,7 +40,7 @@ export default async function MaterialsPage() {
                         <Truck className="h-10 w-10 text-blue-600 dark:text-blue-400 group-hover:text-white" />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest">Total Logistic Operations</p>
+                        <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest">Opérations Logistiques Totales</p>
                         <p className="text-4xl font-black text-[var(--foreground)] mt-1">{totalDeliveries}</p>
                     </div>
                 </div>
@@ -50,28 +50,28 @@ export default async function MaterialsPage() {
                         <Zap className="h-10 w-10 text-amber-600 dark:text-amber-400 group-hover:text-white" />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest">Active Procurement Sites</p>
+                        <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest">Sites d'Approvisionnement Actifs</p>
                         <p className="text-4xl font-black text-[var(--foreground)] mt-1">{uniqueSites}</p>
                     </div>
                 </div>
             </div>
 
-            <SoftCard title="Logistic Registry" description="Real-time Supply Flow Analysis">
+            <SoftCard title="Registre Logistique" description="Analyse du Flux d'Approvisionnement en Temps Réel">
                 <div className="overflow-x-auto scrollbar-thin">
                     <table className="w-full text-left">
                         <thead>
                             <tr className="bg-slate-50/50 dark:bg-slate-800/20">
-                                <th className="pl-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Asset & Node REF</th>
-                                <th className="py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Strategic Deployment Site</th>
-                                <th className="py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Volume / Unit</th>
-                                <th className="py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Arrival Date</th>
+                                <th className="pl-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Actif & Réf. Nœud</th>
+                                <th className="py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Site de Déploiement Stratégique</th>
+                                <th className="py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Volume / Unité</th>
+                                <th className="py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Date d'Arrivée</th>
                                 <th className="pr-6 py-4 text-right border-b border-black/5 dark:border-white/5"></th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-black/5 dark:divide-white/5">
                             {deliveries.length === 0 ? (
                                 <tr>
-                                    <td colSpan={5} className="py-24 text-center text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em] italic">No active logistics flow detected.</td>
+                                    <td colSpan={5} className="py-24 text-center text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em] italic">Aucun flux logistique actif détecté.</td>
                                 </tr>
                             ) : (
                                 deliveries.map((delivery) => (
@@ -98,7 +98,7 @@ export default async function MaterialsPage() {
                                         </td>
                                         <td className="pr-6 py-6 text-right">
                                             <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[9px] font-black uppercase tracking-tighter bg-blue-500/10 text-blue-600 dark:text-blue-400 ring-1 ring-blue-500/20">
-                                                <PackageCheck className="h-3.5 w-3.5" /> {delivery.status}
+                                                <PackageCheck className="h-3.5 w-3.5" /> {delivery.status === 'DELIVERED' ? 'LIVRÉ' : delivery.status}
                                             </span>
                                         </td>
                                     </tr>

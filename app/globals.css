@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Courier New', monospace;
 
   /* SonaTrack Core Palette (balanced, professional) */
   --color-sona-blue: #1d4ed8; /* primary */
@@ -54,6 +54,16 @@
 
   body {
     @apply bg-[var(--background)] text-[var(--foreground)] selection:bg-blue-100 transition-colors duration-300 antialiased font-sans min-h-screen overflow-x-hidden;
+    letter-spacing: 0.01em;
+  }
+  
+  /* Improve readability - reduce tight letter spacing */
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.02em;
+  }
+  
+  p, span, div {
+    letter-spacing: 0.01em;
   }
 }
 

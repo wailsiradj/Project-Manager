@@ -58,6 +58,29 @@ export async function getDashboardStats() {
         return percentage > 85 && percentage < 100;
     }).length;
 
+    // Workforce analytics (last 30 days)
+    const totalWorkers = await prisma.worker.count();
+    const activeAssignments = await prisma.workerAssignment.count({
+        where: { status: 'ACTIVE' }
+    });
+
+    const fromDate = new Date();
+    fromDate.setDate(fromDate.getDate() - 30);
+
+    const recentAttendance = await prisma.attendance.findMany({
+        where: {
+            date: {
+                gte: fromDate,
+            },
+        },
+    });
+
+    const totalAttendanceRecords = recentAttendance.length;
+    const presentRecords = recentAttendance.filter((a) => a.status === 'PRESENT').length;
+    const workforceAttendanceRate = totalAttendanceRecords
+        ? (presentRecords / totalAttendanceRecords) * 100
+        : null;
+
     return {
         totalProjects,
         activeProjects,
@@ -67,6 +90,11 @@ export async function getDashboardStats() {
         billingChartData,
         projectsNearCompletion,
         highRiskProjects,
+        workforce: {
+            totalWorkers,
+            activeAssignments,
+            attendanceRate: workforceAttendanceRate,
+        },
         projects: projects.map(p => ({
             id: p.id,
             title: p.title,

@@ -13,17 +13,17 @@ import {
     Clock,
     Zap,
     ShieldCheck,
-    TrendingDown
+    Users
 } from "lucide-react";
 
 export default async function DashboardPage() {
     const stats = await getDashboardStats();
 
     const kpis = [
-        { name: 'Managed Assets', value: stats.totalProjects, icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-        { name: 'Active Nodes', value: stats.activeProjects, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
-        { name: 'Committed Capital', value: formatCurrency(stats.totalContractValue), icon: DollarSign, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
-        { name: 'Certified Billings', value: formatCurrency(stats.totalBilledAmount), icon: BarChartIcon, color: 'text-indigo-500', bg: 'bg-indigo-500/10' },
+        { name: 'Actifs Gérés', value: stats.totalProjects, icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-500/10' },
+        { name: 'Nœuds Actifs', value: stats.activeProjects, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
+        { name: 'Capital Engagé', value: formatCurrency(stats.totalContractValue), icon: DollarSign, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
+        { name: 'Facturations Certifiées', value: formatCurrency(stats.totalBilledAmount), icon: BarChartIcon, color: 'text-indigo-500', bg: 'bg-indigo-500/10' },
     ];
 
     return (
@@ -40,7 +40,7 @@ export default async function DashboardPage() {
                                 <kpi.icon className={cn("h-5 w-5", kpi.color)} />
                             </div>
                             <div className="flex items-center gap-1 text-xs font-black text-emerald-500 uppercase tracking-tighter">
-                                <TrendingUp className="h-3 w-3" /> System Verified
+                                <TrendingUp className="h-3 w-3" /> Vérifié
                             </div>
                         </div>
                         <div className="mt-4 relative z-10">
@@ -58,7 +58,7 @@ export default async function DashboardPage() {
                         <AlertCircle className="h-7 w-7" />
                     </div>
                     <div>
-                        <p className="text-xs font-black text-red-600 dark:text-red-400 uppercase tracking-widest">Efficiency Deficit (High Risk)</p>
+                        <p className="text-xs font-black text-red-600 dark:text-red-400 uppercase tracking-widest">Déficit d'Efficacité (Risque Élevé)</p>
                         <p className="text-3xl font-black text-red-700 dark:text-red-300 tracking-tight">{stats.highRiskProjects}</p>
                     </div>
                 </div>
@@ -68,7 +68,7 @@ export default async function DashboardPage() {
                         <ShieldCheck className="h-7 w-7" />
                     </div>
                     <div>
-                        <p className="text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest">Operational Maturation</p>
+                        <p className="text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest">Maturation Opérationnelle</p>
                         <p className="text-3xl font-black text-blue-700 dark:text-blue-300 tracking-tight">{stats.projectsNearCompletion}</p>
                     </div>
                 </div>
@@ -78,7 +78,7 @@ export default async function DashboardPage() {
                         <TrendingUp className="h-7 w-7" />
                     </div>
                     <div>
-                        <p className="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">Completed Lifecycle Nodes</p>
+                        <p className="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">Nœuds de Cycle Terminés</p>
                         <p className="text-3xl font-black text-emerald-700 dark:text-emerald-300 tracking-tight">{stats.completedProjects}</p>
                     </div>
                 </div>
@@ -87,15 +87,15 @@ export default async function DashboardPage() {
             {/* Main Analytics Section */}
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
                 <SoftCard
-                    title="Portfolio Velocity"
-                    description="Real-time Milestone Consumption"
+                    title="Vélocité du Portefeuille"
+                    description="Consommation des Jalons en Temps Réel"
                     className="lg:col-span-1"
                 >
                     <div className="space-y-6 max-h-[440px] overflow-y-auto pr-3 custom-scrollbar">
                         {stats.projects.length === 0 ? (
                             <div className="py-20 text-center opacity-40">
                                 <Activity className="h-10 w-10 mx-auto mb-3" />
-                                <p className="text-xs font-black uppercase tracking-widest">Stationary Network</p>
+                                <p className="text-xs font-black uppercase tracking-widest">Réseau Stationnaire</p>
                             </div>
                         ) : (
                             stats.projects.map((project: any) => (
@@ -120,8 +120,8 @@ export default async function DashboardPage() {
                 </SoftCard>
 
                 <SoftCard
-                    title="Revenue Certification"
-                    description="Enterprise Billing Trends"
+                    title="Certification des Revenus"
+                    description="Tendances de Facturation d'Entreprise"
                     className="lg:col-span-2"
                 >
                     <div className="h-[440px]">
@@ -130,6 +130,56 @@ export default async function DashboardPage() {
                     </div>
                 </SoftCard>
             </div>
+
+            {/* Workforce Analytics */}
+            <SoftCard
+                title="Analyses de la Main-d'Œuvre"
+                description="Déploiement réseau et présence (30 derniers jours)"
+            >
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div className="flex items-center gap-4">
+                        <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                            <Users className="h-5 w-5 text-blue-500" />
+                        </div>
+                        <div>
+                            <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest">
+                                Main-d'Œuvre Enregistrée
+                            </p>
+                            <p className="text-2xl font-black text-[var(--foreground)] tracking-tight">
+                                {stats.workforce?.totalWorkers ?? 0}
+                            </p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+                            <Briefcase className="h-5 w-5 text-emerald-500" />
+                        </div>
+                        <div>
+                            <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest">
+                                Affectations Actives
+                            </p>
+                            <p className="text-2xl font-black text-[var(--foreground)] tracking-tight">
+                                {stats.workforce?.activeAssignments ?? 0}
+                            </p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+                            <Clock className="h-5 w-5 text-emerald-500" />
+                        </div>
+                        <div>
+                            <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest">
+                                Taux de Présence
+                            </p>
+                            <p className="text-2xl font-black text-[var(--foreground)] tracking-tight">
+                                {stats.workforce?.attendanceRate != null
+                                    ? `${Math.round(stats.workforce.attendanceRate)}%`
+                                    : "—"}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </SoftCard>
         </div>
     );
 }

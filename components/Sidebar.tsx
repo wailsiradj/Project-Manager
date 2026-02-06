@@ -16,10 +16,10 @@ import { cn } from "@/lib/utils"
 import { logout } from "@/lib/logout-action"
 
 const navigation = [
-    { name: 'Dashboard', href: '/dashboard', icon: Home },
-    { name: 'Projects & Pipeline', href: '/projects', icon: Briefcase },
-    { name: 'Material Tracking', href: '/materials', icon: Box },
-    { name: 'Payments & Treasury', href: '/financials', icon: CreditCard },
+    { name: 'Tableau de bord', href: '/dashboard', icon: Home },
+    { name: 'Projets & Pipeline', href: '/projects', icon: Briefcase },
+    { name: 'Suivi des Matériaux', href: '/materials', icon: Box },
+    { name: 'Paiements & Trésorerie', href: '/financials', icon: CreditCard },
 ]
 
 export default function Sidebar({ title = "SonaTrack" }: { title?: string }) {
@@ -37,7 +37,7 @@ export default function Sidebar({ title = "SonaTrack" }: { title?: string }) {
             <nav className="flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-8">
                     <li>
-                        <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest px-2 mb-4">Core Logistics</div>
+                        <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest px-2 mb-4">Logistique Principale</div>
                         <ul role="list" className="space-y-1.5">
                             {navigation.map((item) => {
                                 const isActive = pathname.startsWith(item.href)
@@ -75,11 +75,11 @@ export default function Sidebar({ title = "SonaTrack" }: { title?: string }) {
                             <div className="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-4 border border-blue-100/50 dark:border-blue-800/30">
                                 <div className="flex items-center gap-2 mb-3">
                                     <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                                    <p className="text-[10px] font-black text-blue-900 dark:text-blue-200 uppercase tracking-widest">Compliance Status</p>
+                                    <p className="text-[10px] font-black text-blue-900 dark:text-blue-200 uppercase tracking-widest">Statut de Conformité</p>
                                 </div>
                                 <div className="flex items-baseline gap-1">
                                     <span className="text-lg font-black text-blue-600 dark:text-blue-400">98.2%</span>
-                                    <span className="text-[10px] font-bold text-blue-400 uppercase tracking-tighter">Site Safety</span>
+                                    <span className="text-[10px] font-bold text-blue-400 uppercase tracking-tighter">Sécurité du Site</span>
                                 </div>
                             </div>
                         </div>
@@ -92,7 +92,7 @@ export default function Sidebar({ title = "SonaTrack" }: { title?: string }) {
                                 className="h-5 w-5 shrink-0 text-slate-400 group-hover:text-red-600 transition-colors"
                                 aria-hidden="true"
                             />
-                            Disconnect Node
+                            Déconnecter
                         </button>
                     </li>
                 </ul>

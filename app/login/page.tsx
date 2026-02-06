@@ -49,17 +49,17 @@ export default function LoginPage() {
                         </div>
                     </div>
                     <h2 className="mt-8 text-center text-3xl font-black text-[var(--foreground)] tracking-tight uppercase">
-                        SonaTrack Portal
+                        Portail SonaTrack
                     </h2>
                     <p className="mt-2 text-center text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">
-                        Energy Project Logistics & Monitoring
+                        Logistique et Suivi de Projets Énergétiques
                     </p>
                 </div>
 
                 <form className="mt-10 space-y-6 relative z-10" onSubmit={handleSubmit}>
                     <div className="space-y-4">
                         <div className="space-y-1.5">
-                            <label htmlFor="username" className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-widest ml-1">Personnel Username</label>
+                            <label htmlFor="username" className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-widest ml-1">Nom d'utilisateur</label>
                             <div className="relative group">
                                 <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
                                 <input
@@ -68,12 +68,12 @@ export default function LoginPage() {
                                     type="text"
                                     required
                                     className="sona-input pl-12 font-black"
-                                    placeholder="Enter identifier"
+                                    placeholder="Entrer l'identifiant"
                                 />
                             </div>
                         </div>
                         <div className="space-y-1.5">
-                            <label htmlFor="password" className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-widest ml-1">Security Access Key</label>
+                            <label htmlFor="password" className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-widest ml-1">Mot de passe</label>
                             <div className="relative group">
                                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
                                 <input
@@ -101,15 +101,15 @@ export default function LoginPage() {
                             disabled={isLoading}
                             className="sona-button-primary w-full py-4 text-lg font-black tracking-tight"
                         >
-                            {isLoading ? "Authenticating Node..." : "Initiate Secure Session"}
+                            {isLoading ? "Authentification..." : "Démarrer la session"}
                         </button>
                     </div>
                 </form>
 
                 <div className="mt-8 text-center relative z-10 border-t border-black/5 dark:border-white/5 pt-6">
                     <p className="text-[9px] font-bold text-[var(--muted)] uppercase tracking-widest">
-                        Strategic Infrastructure Node <br />
-                        <span className="opacity-60">Credentials Required for Access</span>
+                        Infrastructure Stratégique <br />
+                        <span className="opacity-60">Identifiants requis pour l'accès</span>
                     </p>
                     <div className="mt-4 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl inline-block">
                         <p className="text-[9px] font-black text-blue-500 uppercase tracking-widest">ADMIN: admin / admin123</p>

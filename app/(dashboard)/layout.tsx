@@ -23,7 +23,7 @@ export default function DashboardLayout({
                     <header className="flex items-center justify-between mb-8 shrink-0">
                         <div className="flex items-center gap-3">
                             <MobileNav />
-                            <h1 className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">SonaTrack / Energy Project Manager</h1>
+                            <h1 className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">SonaTrack / Gestionnaire de Projets Énergétiques</h1>
                         </div>
                         <div className="flex items-center gap-4">
                             <ThemeToggle />
@@ -38,9 +38,9 @@ export default function DashboardLayout({
                     </div>
 
                     <footer className="mt-10 py-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between shrink-0 gap-4">
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center sm:text-left">© 2026 SonaTrack Enterprise</p>
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center sm:text-left">© 2026 SonaTrack Entreprise</p>
                         <div className="flex gap-4">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Internal Use Only</span>
+                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Usage Interne Uniquement</span>
                         </div>
                     </footer>
                 </div>

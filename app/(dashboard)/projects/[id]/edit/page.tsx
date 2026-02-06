@@ -26,15 +26,15 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
                     <ArrowLeft className="h-5 w-5" />
                 </Link>
                 <div>
-                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Edit Configuration</h2>
-                    <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">Usage: {project.title}</p>
+                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Modifier la Configuration</h2>
+                    <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">Projet: {project.title}</p>
                 </div>
             </div>
 
             <SoftCard>
                 <form action={handleUpdate} className="space-y-6">
                     <div className="space-y-2">
-                        <label htmlFor="title" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Asset Title</label>
+                        <label htmlFor="title" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Titre de l'Actif</label>
                         <input
                             type="text"
                             name="title"
@@ -46,7 +46,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
                     </div>
 
                     <div className="space-y-2">
-                        <label htmlFor="object" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Operational Scope (Object)</label>
+                        <label htmlFor="object" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Portée Opérationnelle (Objet)</label>
                         <textarea
                             name="object"
                             id="object"
@@ -59,7 +59,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label htmlFor="site_location" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Deployment Site</label>
+                            <label htmlFor="site_location" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Site de Déploiement</label>
                             <div className="relative group">
                                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500" />
                                 <input
@@ -73,7 +73,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label htmlFor="planned_start_date" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Planned Commencement</label>
+                            <label htmlFor="planned_start_date" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Début Prévu</label>
                             <div className="relative group">
                                 <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500" />
                                 <input
@@ -89,7 +89,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label htmlFor="total_estimated_price" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Preliminary Budget (DZD)</label>
+                            <label htmlFor="total_estimated_price" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Budget Préliminaire (DZD)</label>
                             <div className="relative group">
                                 <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500" />
                                 <input
@@ -103,7 +103,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label htmlFor="duration" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Cycle Duration (Months)</label>
+                            <label htmlFor="duration" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Durée du Cycle (Mois)</label>
                             <input
                                 type="number"
                                 name="duration"
@@ -118,7 +118,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
                     <div className="pt-8 flex flex-col items-center gap-4">
                         <button type="submit" className="sona-button-primary w-full py-4 flex items-center justify-center gap-3 text-lg bg-green-600 hover:bg-green-700 shadow-green-500/20">
                             <Save className="h-5 w-5" />
-                            Save Configuration Changes
+                            Enregistrer les Modifications
                         </button>
                     </div>
                 </form>

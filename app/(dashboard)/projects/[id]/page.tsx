@@ -68,28 +68,28 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                                     isDraft ? "bg-slate-500/10 text-slate-500 ring-slate-500/20 dark:text-slate-400" :
                                         "bg-blue-500/10 text-blue-600 ring-blue-500/20 dark:text-blue-400"
                             )}>
-                                {project.status}
+                                {project.status === 'DRAFT' ? 'BROUILLON' : project.status === 'ACTIVE' ? 'ACTIF' : 'TERMINÉ'}
                             </span>
                         </div>
                         <div className="flex items-center gap-4 text-xs font-bold text-[var(--muted)] uppercase tracking-[0.15em]">
                             <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-blue-500" /> {project.site_location || 'REMOTE NODE'}</span>
                             {project.official_start_date ? (
-                                <span className="flex items-center gap-1.5 text-green-600 dark:text-green-400"><Calendar className="h-3.5 w-3.5" /> OFFICIAL START: {formatDate(project.official_start_date)}</span>
+                                <span className="flex items-center gap-1.5 text-green-600 dark:text-green-400"><Calendar className="h-3.5 w-3.5" /> DÉBUT OFFICIEL: {formatDate(project.official_start_date)}</span>
                             ) : (
-                                <span className="flex items-center gap-1.5 opacity-60"><Calendar className="h-3.5 w-3.5" /> PLANNED: {project.planned_start_date ? formatDate(project.planned_start_date) : 'TBD'}</span>
+                                <span className="flex items-center gap-1.5 opacity-60"><Calendar className="h-3.5 w-3.5" /> PRÉVU: {project.planned_start_date ? formatDate(project.planned_start_date) : 'À DÉTERMINER'}</span>
                             )}
-                            <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {project.duration} MONTHS</span>
+                            <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {project.duration} MOIS</span>
                         </div>
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
                     {!isContractSigned && !isCompleted && (
                         <Link href={`/projects/${id}/contract/new`} className="sona-button-primary bg-orange-500 hover:bg-orange-600 shadow-orange-500/20">
-                            Process Contract
+                            Traiter le Contrat
                         </Link>
                     )}
                     <Link href={`/projects/${id}/edit`} className="sona-button-primary">
-                        Configure Project
+                        Configurer le Projet
                     </Link>
                 </div>
             </div>
@@ -98,8 +98,8 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                 <div className="bg-orange-500/10 border border-orange-500/20 rounded-2xl p-6 flex items-start gap-4">
                     <ShieldAlert className="h-6 w-6 text-orange-500 shrink-0 mt-0.5" />
                     <div>
-                        <h4 className="text-sm font-black text-orange-900 dark:text-orange-400 uppercase tracking-widest">Workflow Alert: Contract Pending</h4>
-                        <p className="text-xs font-bold text-orange-800 dark:text-orange-300/80 mt-1">This project is currently in DRAFT status. No financial receipts or progress valuations can be recorded until a contract is signed and validated by administration.</p>
+                        <h4 className="text-sm font-black text-orange-900 dark:text-orange-400 uppercase tracking-widest">Alerte Workflow: Contrat en Attente</h4>
+                        <p className="text-xs font-bold text-orange-800 dark:text-orange-300/80 mt-1">Ce projet est actuellement en statut BROUILLON. Aucun reçu financier ou évaluation de progression ne peut être enregistré tant qu'un contrat n'est pas signé et validé par l'administration.</p>
                     </div>
                 </div>
             )}
@@ -108,7 +108,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <Link href={`/projects/${id}/workers`} className="p-4 bg-[var(--card)] rounded-xl border border-black/5 dark:border-white/5 shadow-soft hover:shadow-soft-lg transition-all flex flex-col items-center gap-2 group">
                     <UserIcon className="h-6 w-6 text-blue-500 group-hover:scale-110 transition-transform" />
-                    <span className="text-xs font-black text-[var(--muted)] uppercase tracking-widest">Workforce</span>
+                    <span className="text-xs font-black text-[var(--muted)] uppercase tracking-widest">Personnel</span>
                 </Link>
                 {/* Add more shortcuts if needed */}
             </div>
@@ -116,7 +116,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-8">
 
-                    <SoftCard title="Executive Dossier" description="Scope of Operations">
+                    <SoftCard title="Dossier Exécutif" description="Portée des Opérations">
                         <p className="text-[var(--foreground)] leading-relaxed font-bold opacity-80">
                             {project.object}
                         </p>
@@ -124,12 +124,12 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
 
                     {/* Deliveries & Materials */}
                     <SoftCard
-                        title="Logistic Deliveries"
-                        description="Material & Equipment tracking"
+                        title="Livraisons Logistiques"
+                        description="Suivi des Matériaux & Équipements"
                         actions={
                             isActive && (
                                 <Link href={`/projects/${id}/materials/new`} className="text-[10px] font-black text-blue-500 uppercase tracking-widest hover:underline">
-                                    + Register Material Node
+                                    + Enregistrer un Nœud Matériel
                                 </Link>
                             )
                         }
@@ -138,7 +138,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                             {deliveries.length === 0 ? (
                                 <div className="py-12 text-center bg-slate-50/50 dark:bg-slate-800/20 rounded-2xl border-2 border-dashed border-black/5 dark:border-white/5">
                                     <Truck className="h-10 w-10 text-slate-200 dark:text-slate-700 mx-auto mb-3" />
-                                    <p className="text-xs font-bold text-[var(--muted)] uppercase tracking-widest">Zero logistic nodes found.</p>
+                                    <p className="text-xs font-bold text-[var(--muted)] uppercase tracking-widest">Aucun nœud logistique trouvé.</p>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -163,12 +163,12 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
 
                     {/* Monthly Progress Valuations */}
                     <SoftCard
-                        title="Monthly Valuations"
+                        title="Évaluations Mensuelles"
                         description="Situation de Travaux (PV)"
                         actions={
                             isContractSigned && (
                                 <Link href={`/projects/${id}/receipts/new`} className="sona-button-primary !py-2 !px-4 text-[10px] uppercase tracking-[0.1em]">
-                                    Create PV
+                                    Créer un PV
                                 </Link>
                             )
                         }
@@ -177,16 +177,16 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                             <table className="w-full text-left">
                                 <thead>
                                     <tr className="border-b border-black/5 dark:border-white/5 bg-slate-50/30 dark:bg-slate-800/10">
-                                        <th className="pl-6 py-4 text-xs font-black text-[var(--muted)] uppercase tracking-widest">Reporting Period</th>
-                                        <th className="py-4 text-xs font-black text-[var(--muted)] uppercase tracking-widest">Certified Amount</th>
-                                        <th className="py-4 text-xs font-black text-[var(--muted)] uppercase tracking-widest">Status / Liquidated</th>
+                                        <th className="pl-6 py-4 text-xs font-black text-[var(--muted)] uppercase tracking-widest">Période de Rapport</th>
+                                        <th className="py-4 text-xs font-black text-[var(--muted)] uppercase tracking-widest">Montant Certifié</th>
+                                        <th className="py-4 text-xs font-black text-[var(--muted)] uppercase tracking-widest">Statut / Liquidé</th>
                                         <th className="pr-6 py-4 text-right"></th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-black/5 dark:divide-white/5">
                                     {receipts.length === 0 ? (
                                         <tr>
-                                            <td colSpan={5} className="py-16 text-center text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">No financial data recorded.</td>
+                                            <td colSpan={5} className="py-16 text-center text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">Aucune donnée financière enregistrée.</td>
                                         </tr>
                                     ) : (
                                         receipts.map((receipt: any) => {
@@ -205,7 +205,7 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                                                                 "inline-flex w-fit items-center rounded-lg px-2 py-0.5 text-[9px] font-black uppercase tracking-tight ring-1 ring-inset",
                                                                 isFullyPaid ? "bg-green-500/10 text-green-600 ring-green-500/20 dark:text-green-400" : "bg-orange-500/10 text-orange-600 ring-orange-500/20 dark:text-orange-400"
                                                             )}>
-                                                                {isFullyPaid ? 'Settled' : 'In Progress'}
+                                                                {isFullyPaid ? 'Réglé' : 'En Cours'}
                                                             </span>
                                                             <div className="w-24 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                                                                 <div className="bg-green-500 h-1.5 rounded-full" style={{ width: `${Math.min(100, (paid / receipt.global_price) * 100)}%` }}></div>
@@ -229,11 +229,11 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
 
                 <div className="space-y-8">
                     {/* SonaTrack Financial Health */}
-                    <SoftCard title="Treasury Health" description="Balance & Commitment">
+                    <SoftCard title="Santé de la Trésorerie" description="Solde & Engagement">
                         <div className="space-y-8 mt-6">
                             <div>
                                 <div className="flex justify-between items-end mb-3">
-                                    <span className="text-xs font-black text-[var(--muted)] uppercase tracking-widest">Consolidated Progress</span>
+                                    <span className="text-xs font-black text-[var(--muted)] uppercase tracking-widest">Progression Consolidée</span>
                                     <span className="text-sm font-black text-[var(--foreground)]">{Math.round(consumptionPercentage)}%</span>
                                 </div>
                                 <div className="h-4 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden p-1 border border-black/5 dark:border-white/5">
@@ -249,24 +249,24 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
 
                             <div className="grid grid-cols-1 gap-4">
                                 <div className="p-4 bg-slate-50/50 dark:bg-slate-800/10 rounded-2xl border border-black/5 dark:border-white/5">
-                                    <span className="block text-xs font-black text-[var(--muted)] uppercase mb-2 tracking-widest">Active Contract Value</span>
+                                    <span className="block text-xs font-black text-[var(--muted)] uppercase mb-2 tracking-widest">Valeur du Contrat Actif</span>
                                     <span className="text-xl font-black text-[var(--foreground)] tracking-tight">{formatCurrency(contractPrice)}</span>
                                 </div>
                                 <div className="p-4 bg-slate-50/50 dark:bg-slate-800/10 rounded-2xl border border-black/5 dark:border-white/5">
-                                    <span className="block text-xs font-black text-[var(--muted)] uppercase mb-2 tracking-widest">Total Liquidated</span>
+                                    <span className="block text-xs font-black text-[var(--muted)] uppercase mb-2 tracking-widest">Total Liquidé</span>
                                     <span className="text-xl font-black text-[var(--foreground)] tracking-tight">{formatCurrency(totalPaid)}</span>
                                 </div>
                             </div>
 
                             <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col gap-1">
-                                <span className="text-[10px] font-black text-green-600 dark:text-green-500 uppercase tracking-widest">Residual Commitment</span>
+                                <span className="text-[10px] font-black text-green-600 dark:text-green-500 uppercase tracking-widest">Engagement Résiduel</span>
                                 <span className="text-3xl font-black text-green-600 dark:text-green-400">{formatCurrency(remaining)}</span>
                             </div>
                         </div>
                     </SoftCard>
 
                     {/* Supplier Info */}
-                    <SoftCard title="Strategic Partner" description="Active Supplier Unit">
+                    <SoftCard title="Partenaire Stratégique" description="Unité Fournisseur Active">
                         {contract ? (
                             <div className="flex items-center gap-5 group cursor-pointer">
                                 <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-950 flex items-center justify-center text-white font-black text-2xl shadow-xl shadow-blue-500/20 group-hover:scale-105 transition-transform">
@@ -276,13 +276,13 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                                     <h4 className="text-sm font-black text-[var(--foreground)] uppercase tracking-tight">{contract.supplier}</h4>
                                     <p className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-widest mt-0.5">ID: {contract.contract_id}</p>
                                     <Link href="#" className="flex items-center gap-1 text-[10px] font-black text-blue-500 hover:underline mt-2 tracking-widest uppercase">
-                                        Dossier Analysis <ArrowLeft className="h-3 w-3 rotate-180" />
+                                        Analyse du Dossier <ArrowLeft className="h-3 w-3 rotate-180" />
                                     </Link>
                                 </div>
                             </div>
                         ) : (
                             <div className="py-6 flex flex-col items-center gap-3">
-                                <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest italic text-center">Unsigned State: No Supplier Link found.</p>
+                                <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest italic text-center">État Non Signé: Aucun Lien Fournisseur trouvé.</p>
                             </div>
                         )}
                     </SoftCard>
@@ -295,8 +295,8 @@ export default async function ProjectDetailsPage({ params }: { params: Promise<{
                             </div>
                             <div className="h-2 w-2 rounded-full bg-green-500 shadow-lg shadow-green-500/50"></div>
                         </div>
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-50">Industrial Security</p>
-                        <p className="text-xl font-black tracking-tight mt-1">SonaTrack Authenticated</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-50">Sécurité Industrielle</p>
+                        <p className="text-xl font-black tracking-tight mt-1">SonaTrack Authentifié</p>
                     </div>
                 </div>
             </div>

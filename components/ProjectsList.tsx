@@ -31,15 +31,15 @@ export default function ProjectsList({ initialProjects }: { initialProjects: any
         <div className="space-y-8 animate-in fade-in duration-500">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">Sector Portfolio</h1>
-                    <h2 className="text-3xl font-black text-[var(--foreground)] tracking-tight">Active Operations</h2>
+                    <h1 className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">Portefeuille Sectoriel</h1>
+                    <h2 className="text-3xl font-black text-[var(--foreground)] tracking-tight">Opérations Actives</h2>
                 </div>
                 <Link
                     href="/projects/new"
                     className="sona-button-primary flex items-center gap-2 group"
                 >
                     <Plus className="h-4 w-4 transition-transform group-hover:rotate-90" />
-                    Initialize Project
+                    Initialiser un Projet
                 </Link>
             </div>
 
@@ -54,10 +54,10 @@ export default function ProjectsList({ initialProjects }: { initialProjects: any
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="bg-slate-50/50 dark:bg-slate-800/30">
-                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Project Identifier</th>
-                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Workflow Status</th>
-                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Financial Unit</th>
-                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Projected Timeline</th>
+                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Identifiant du Projet</th>
+                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Statut du Workflow</th>
+                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Unité Financière</th>
+                                <th className="px-6 py-4 text-[10px] font-black text-[var(--muted)] uppercase tracking-widest border-b border-black/5 dark:border-white/5">Calendrier Projeté</th>
                                 <th className="px-6 py-4 text-right border-b border-black/5 dark:border-white/5"></th>
                             </tr>
                         </thead>
@@ -69,7 +69,7 @@ export default function ProjectsList({ initialProjects }: { initialProjects: any
                                             <div className="h-16 w-16 rounded-3xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
                                                 <Briefcase className="h-8 w-8 text-slate-200 dark:text-slate-700" />
                                             </div>
-                                            <p className="text-sm font-bold text-[var(--muted)]">Zero results matching your parameters.</p>
+                                            <p className="text-sm font-bold text-[var(--muted)]">Aucun résultat correspondant à vos paramètres.</p>
                                         </div>
                                     </td>
                                 </tr>
@@ -104,15 +104,15 @@ export default function ProjectsList({ initialProjects }: { initialProjects: any
                                             <div className="text-sm font-black text-[var(--foreground)] tracking-tighter">
                                                 {project.total_estimated_price ? formatCurrency(project.total_estimated_price) : '--'}
                                             </div>
-                                            <div className="text-[9px] font-bold text-[var(--muted)] mt-1 uppercase">EST. BUDGET EX VAT</div>
+                                            <div className="text-[9px] font-bold text-[var(--muted)] mt-1 uppercase">BUDGET EST. HT</div>
                                         </td>
                                         <td className="px-6 py-7 text-sm font-bold text-[var(--foreground)] whitespace-nowrap">
                                             <div className="flex items-center gap-2">
                                                 <Clock className="h-3.5 w-3.5 text-blue-500/50" />
-                                                {project.duration} Months
+                                                {project.duration} Mois
                                             </div>
                                             <div className="text-[10px] font-bold text-[var(--muted)] mt-1 uppercase tracking-tighter">
-                                                Created {formatDate(project.createdAt)}
+                                                Créé le {formatDate(project.createdAt)}
                                             </div>
                                         </td>
                                         <td className="px-6 py-7 text-right">

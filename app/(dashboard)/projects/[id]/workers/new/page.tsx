@@ -14,12 +14,12 @@ export default async function NewWorkerPage({ params }: { params: Promise<{ id: 
             <div className="max-w-xl mx-auto pt-20 text-center space-y-6">
                 <div className="bg-orange-500/10 border border-orange-500/20 rounded-3xl p-10 flex flex-col items-center gap-4">
                     <ShieldAlert className="h-12 w-12 text-orange-500" />
-                    <h3 className="text-xl font-black text-orange-900 dark:text-orange-400 uppercase tracking-widest">Action Blocked</h3>
+                    <h3 className="text-xl font-black text-orange-900 dark:text-orange-400 uppercase tracking-widest">Action Bloquée</h3>
                     <p className="text-sm font-bold text-orange-800 dark:text-orange-300/80">
-                        Personnel cannot be registered to a project without an active signed contract. Please process the contract first.
+                        Le personnel ne peut pas être enregistré sur un projet sans un contrat actif signé. Veuillez d'abord traiter le contrat.
                     </p>
                     <Link href={`/projects/${id}`} className="sona-button-primary bg-orange-500 hover:bg-orange-600 mt-4">
-                        Return to Project
+                        Retour au Projet
                     </Link>
                 </div>
             </div>
@@ -40,8 +40,8 @@ export default async function NewWorkerPage({ params }: { params: Promise<{ id: 
                     <ArrowLeft className="h-5 w-5" />
                 </Link>
                 <div>
-                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Onboard Personnel</h2>
-                    <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">Assignment to: {project.contract.contract_id}</p>
+                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Intégrer du Personnel</h2>
+                    <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">Affectation à: {project.contract.contract_id}</p>
                 </div>
             </div>
 
@@ -49,31 +49,31 @@ export default async function NewWorkerPage({ params }: { params: Promise<{ id: 
                 <form action={handleCreate} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label htmlFor="firstName" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">First Name</label>
+                            <label htmlFor="firstName" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Prénom</label>
                             <input
                                 type="text"
                                 name="firstName"
                                 id="firstName"
                                 required
                                 className="sona-input font-black"
-                                placeholder="e.g. Karim"
+                                placeholder="ex: Karim"
                             />
                         </div>
                         <div className="space-y-2">
-                            <label htmlFor="lastName" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Last Name</label>
+                            <label htmlFor="lastName" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Nom</label>
                             <input
                                 type="text"
                                 name="lastName"
                                 id="lastName"
                                 required
                                 className="sona-input font-black"
-                                placeholder="e.g. Benzine"
+                                placeholder="ex: Benzine"
                             />
                         </div>
                     </div>
 
                     <div className="space-y-2">
-                        <label htmlFor="position" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Role / Position</label>
+                        <label htmlFor="position" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Rôle / Poste</label>
                         <div className="relative group">
                             <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500" />
                             <input
@@ -82,14 +82,14 @@ export default async function NewWorkerPage({ params }: { params: Promise<{ id: 
                                 id="position"
                                 required
                                 className="sona-input pl-12 font-black"
-                                placeholder="e.g. HSE Supervisor"
+                                placeholder="ex: Superviseur HSE"
                             />
                         </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label htmlFor="phone" className="text-xs font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Phone (Optional)</label>
+                            <label htmlFor="phone" className="text-xs font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Téléphone (Optionnel)</label>
                             <input
                                 type="tel"
                                 name="phone"
@@ -99,20 +99,20 @@ export default async function NewWorkerPage({ params }: { params: Promise<{ id: 
                             />
                         </div>
                         <div className="space-y-2">
-                            <label htmlFor="email" className="text-xs font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Email (Optional)</label>
+                            <label htmlFor="email" className="text-xs font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Email (Optionnel)</label>
                             <input
                                 type="email"
                                 name="email"
                                 id="email"
                                 className="sona-input font-black"
-                                placeholder="email@example.com"
+                                placeholder="email@exemple.com"
                             />
                         </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label htmlFor="dailyRate" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Daily Rate (DZD)</label>
+                            <label htmlFor="dailyRate" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Taux Journalier (DZD)</label>
                             <div className="relative group">
                                 <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500" />
                                 <input
@@ -127,7 +127,7 @@ export default async function NewWorkerPage({ params }: { params: Promise<{ id: 
                             </div>
                         </div>
                         <div className="space-y-2">
-                            <label htmlFor="startDate" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Deployment Date</label>
+                            <label htmlFor="startDate" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Date de Déploiement</label>
                             <div className="relative group">
                                 <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500" />
                                 <input
@@ -142,23 +142,23 @@ export default async function NewWorkerPage({ params }: { params: Promise<{ id: 
                     </div>
 
                     <div className="space-y-2">
-                        <label htmlFor="shiftPattern" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Rotation Pattern</label>
+                        <label htmlFor="shiftPattern" className="text-[10px] font-black text-[var(--muted)] uppercase tracking-widest ml-1 text-blue-500/80">Modèle de Rotation</label>
                         <select
                             name="shiftPattern"
                             id="shiftPattern"
                             className="sona-input font-black appearance-none"
                         >
-                            <option value="4x4">4 Weeks On / 4 Weeks Off</option>
-                            <option value="6x2">6 Weeks On / 2 Weeks Off</option>
-                            <option value="6x3">6 Weeks On / 3 Weeks Off</option>
-                            <option value="Continuous">Continuous Deployment</option>
+                            <option value="4x4">4 Semaines Actif / 4 Semaines Repos</option>
+                            <option value="6x2">6 Semaines Actif / 2 Semaines Repos</option>
+                            <option value="6x3">6 Semaines Actif / 3 Semaines Repos</option>
+                            <option value="Continuous">Déploiement Continu</option>
                         </select>
                     </div>
 
                     <div className="pt-8 flex flex-col items-center gap-4">
                         <button type="submit" className="sona-button-primary w-full py-4 flex items-center justify-center gap-3 text-lg">
                             <UserPlus className="h-5 w-5" />
-                            Confirm Assignment
+                            Confirmer l'Affectation
                         </button>
                     </div>
                 </form>

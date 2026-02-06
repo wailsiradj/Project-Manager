@@ -30,19 +30,19 @@ export default async function NewReceiptPage({ params }: { params: Promise<{ id:
                     <ArrowLeft className="h-5 w-5" />
                 </Link>
                 <div>
-                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Issue Certification</h2>
-                    <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">Monthly Progress Valuation (PV)</p>
+                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Émettre une Certification</h2>
+                    <p className="text-[10px] font-black text-[var(--muted)] uppercase tracking-[0.2em]">Évaluation Mensuelle des Progrès (PV)</p>
                 </div>
             </div>
 
             <div className="p-6 bg-blue-600 rounded-2xl shadow-lg shadow-blue-500/20 text-white">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Strategic Asset</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Actif Stratégique</p>
                         <h3 className="text-xl font-black truncate max-w-lg">{project.title}</h3>
                     </div>
                     <div className="text-right">
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Supplier Node</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Nœud Fournisseur</p>
                         <h3 className="text-lg font-black">{project.contract.supplier}</h3>
                     </div>
                 </div>

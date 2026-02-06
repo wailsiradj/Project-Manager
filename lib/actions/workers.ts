@@ -51,7 +51,11 @@ export async function getProjectWorkers(projectId: string) {
 
     return await prisma.workerAssignment.findMany({
         where: { contractId: project.contract.id },
-        include: { worker: true, attendances: true },
+        include: { 
+            worker: true, 
+            attendances: true,
+            salary: true
+        },
     });
 }
 
@@ -62,7 +66,8 @@ export async function getWorker(workerId: string) {
             worker: true,
             attendances: {
                 orderBy: { date: 'desc' }
-            }
+            },
+            salary: true
         }
     });
 }
@@ -87,5 +92,108 @@ export async function logAttendance(assignmentId: string, formData: FormData) {
     });
 
     revalidatePath('/projects');
+}
+
+export async function calculateSalary(assignmentId: string) {
+    const assignment = await prisma.workerAssignment.findUnique({
+        where: { id: assignmentId },
+        include: {
+            worker: true,
+            attendances: {
+                where: { status: 'PRESENT' }
+            }
+        }
+    });
+
+    if (!assignment) {
+        throw new Error('Assignment not found');
+    }
+
+    const totalDays = assignment.attendances.length;
+    const dailyRate = assignment.worker.dailyRate;
+    const totalAmount = totalDays * dailyRate;
+
+    // Upsert salary calculation
+    const salary = await prisma.salary.upsert({
+        where: { assignmentId },
+        update: {
+            totalDays,
+            dailyRate,
+            totalAmount,
+            calculatedAt: new Date(),
+        },
+        create: {
+            assignmentId,
+            totalDays,
+            dailyRate,
+            totalAmount,
+        }
+    });
+
+    return salary;
+}
+
+export async function endWorkerAssignment(assignmentId: string, endDate: Date) {
+    const assignment = await prisma.workerAssignment.findUnique({
+        where: { id: assignmentId },
+        include: { worker: true }
+    });
+
+    if (!assignment) {
+        throw new Error('Assignment not found');
+    }
+
+    // Update assignment status
+    await prisma.workerAssignment.update({
+        where: { id: assignmentId },
+        data: {
+            endDate,
+            status: 'RELEASED',
+        }
+    });
+
+    // Automatically calculate salary
+    const salary = await calculateSalary(assignmentId);
+
+    return { assignment, salary };
+}
+
+export async function markSalaryPaid(
+    assignmentId: string,
+    paymentMethod: string,
+    paymentReference: string,
+    paymentDate: Date,
+    notes?: string
+) {
+    const salary = await prisma.salary.update({
+        where: { assignmentId },
+        data: {
+            paidAt: paymentDate,
+            paymentMethod,
+            paymentReference,
+            notes: notes || null,
+        }
+    });
+
+    revalidatePath('/projects');
+    return salary;
+}
+
+export async function getSalary(assignmentId: string) {
+    return await prisma.salary.findUnique({
+        where: { assignmentId },
+        include: {
+            assignment: {
+                include: {
+                    worker: true,
+                    contract: {
+                        include: {
+                            project: true
+                        }
+                    }
+                }
+            }
+        }
+    });
 }
 

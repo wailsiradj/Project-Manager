@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import WorkerCalendar from "@/components/WorkerCalendar";
 import SoftCard from "@/components/SoftCard";
 import { ArrowLeft } from "lucide-react";
@@ -12,10 +11,11 @@ interface WorkerCalendarPageProps {
     initialData: any;
     initialMonth: number;
     initialYear: number;
+    projectStart: string | null;
+    projectEnd: string | null;
 }
 
-export default function WorkerCalendarClient({ projectId, initialData, initialMonth, initialYear }: WorkerCalendarPageProps) {
-    const router = useRouter();
+export default function WorkerCalendarClient({ projectId, initialData, initialMonth, initialYear, projectStart, projectEnd }: WorkerCalendarPageProps) {
     const [month, setMonth] = useState(initialMonth);
     const [year, setYear] = useState(initialYear);
     const [workers, setWorkers] = useState(initialData);
@@ -65,15 +65,15 @@ export default function WorkerCalendarClient({ projectId, initialData, initialMo
                     <ArrowLeft className="h-5 w-5" />
                 </Link>
                 <div>
-                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Attendance Calendar</h2>
-                    <p className="text-xs font-black text-[var(--muted)] uppercase tracking-[0.2em]">Worker Management</p>
+                    <h2 className="text-2xl font-black text-[var(--foreground)] tracking-tight uppercase">Calendrier de Présence</h2>
+                    <p className="text-xs font-black text-[var(--muted)] uppercase tracking-[0.2em]">Gestion du Personnel</p>
                 </div>
             </div>
 
             <SoftCard>
                 {loading ? (
                     <div className="py-20 text-center">
-                        <p className="text-sm font-bold text-[var(--muted)]">Loading...</p>
+                        <p className="text-sm font-bold text-[var(--muted)]">Chargement...</p>
                     </div>
                 ) : (
                     <WorkerCalendar
@@ -82,6 +82,8 @@ export default function WorkerCalendarClient({ projectId, initialData, initialMo
                         year={year}
                         onMonthChange={handleMonthChange}
                         onAttendanceClick={handleAttendanceClick}
+                        projectStart={projectStart}
+                        projectEnd={projectEnd}
                     />
                 )}
             </SoftCard>

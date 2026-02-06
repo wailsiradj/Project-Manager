@@ -156,6 +156,7 @@ model WorkerAssignment {
   extendedPattern      String?
   
   attendances Attendance[]
+  salary      Salary?
   
   @@unique([workerId, contractId])
 }
@@ -168,4 +169,22 @@ model Attendance {
   status       String           // PRESENT, ABSENT, REST, TRAVEL
   
   @@unique([assignmentId, date])
+}
+
+model Salary {
+  id            String           @id @default(cuid())
+  assignment    WorkerAssignment @relation(fields: [assignmentId], references: [id])
+  assignmentId  String
+  totalDays     Int              // Total PRESENT days worked
+  dailyRate     Float            // Snapshot of daily rate at calculation time
+  totalAmount   Float            // totalDays * dailyRate
+  calculatedAt  DateTime         @default(now())
+  paidAt        DateTime?        // When payment was made
+  paymentMethod String?           // Bank Transfer, Check, Cash
+  paymentReference String?        @unique
+  notes         String?          @db.Text
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  
+  @@unique([assignmentId]) // One salary calculation per assignment
 }

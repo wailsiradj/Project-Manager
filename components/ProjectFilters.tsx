@@ -27,7 +27,7 @@ export default function ProjectFilters({ onFilterChange, statuses, locations }: 
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search projects, sites, or suppliers..."
+                    placeholder="Rechercher des projets, sites ou fournisseurs..."
                     className="sona-input pl-12"
                 />
                 {search && (
@@ -43,8 +43,8 @@ export default function ProjectFilters({ onFilterChange, statuses, locations }: 
                     onChange={(e) => setStatus(e.target.value)}
                     className="sona-input !py-3 !w-auto min-w-[140px] appearance-none cursor-pointer"
                 >
-                    <option value="ALL">All Statuses</option>
-                    {statuses.map(s => <option key={s} value={s}>{s}</option>)}
+                    <option value="ALL">Tous les Statuts</option>
+                    {statuses.map(s => <option key={s} value={s}>{s === 'DRAFT' ? 'BROUILLON' : s === 'ACTIVE' ? 'ACTIF' : 'TERMINÉ'}</option>)}
                 </select>
 
                 <select
@@ -52,14 +52,14 @@ export default function ProjectFilters({ onFilterChange, statuses, locations }: 
                     onChange={(e) => setLocation(e.target.value)}
                     className="sona-input !py-3 !w-auto min-w-[140px] appearance-none cursor-pointer"
                 >
-                    <option value="ALL">All Sites</option>
+                    <option value="ALL">Tous les Sites</option>
                     {locations.map(l => <option key={l} value={l}>{l}</option>)}
                 </select>
 
                 <button
                     onClick={() => { setSearch(""); setStatus("ALL"); setLocation("ALL"); }}
                     className="p-3 text-[var(--muted)] hover:text-red-500 transition-colors"
-                    title="Clear all filters"
+                    title="Effacer tous les filtres"
                 >
                     <Filter className="h-5 w-5" />
                 </button>

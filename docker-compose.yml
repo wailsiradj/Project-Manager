@@ -43,6 +43,7 @@ services:
       NODE_ENV: development
       WATCHPACK_POLLING: "true"
       CHOKIDAR_USEPOLLING: "true"
+      RESET_DB: ${RESET_DB:-false}
     depends_on:
       - db
     volumes:
@@ -50,7 +51,7 @@ services:
       - /app/node_modules
     command: >
       sh -c "
-      apk add --no-cache libc6-compat netcat-openbsd &&
+      apk add --no-cache libc6-compat netcat-openbsd postgresql-client &&
       echo 'Waiting for database connectivity...' &&
       until nc -z db 5432; do
         echo 'Database unreachable - retrying...';
@@ -58,6 +59,11 @@ services:
       done &&
       echo 'Database connectivity verified.' &&
       npx prisma@6.4.0 db push --accept-data-loss --skip-generate &&
+      if [ \"$$RESET_DB\" = \"true\" ]; then
+        echo '🗑️  Resetting database (clearing all data)...' &&
+        PGPASSWORD=$$POSTGRES_PASSWORD psql -h db -U $$POSTGRES_USER -d $$POSTGRES_DB -c \"DO \\\$\\\$ DECLARE r RECORD; BEGIN FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP EXECUTE 'TRUNCATE TABLE ' || quote_ident(r.tablename) || ' CASCADE'; END LOOP; END \\\$\\\$;\" &&
+        echo '✅ Database cleared.'
+      fi &&
       npm install &&
       npm run dev
       "
