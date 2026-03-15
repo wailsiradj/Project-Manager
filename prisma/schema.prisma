@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+}
+
+model Project {
+  id                    String        @id @default(cuid())
+  title                 String
+  object                String        @db.Text
+  duration              Int           // in months
+  planned_start_date    DateTime?
+  official_start_date   DateTime?     // Syncs with contract signed date
+  site_location         String?
+  status                ProjectStatus @default(DRAFT)
+  total_estimated_price Float?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  contract             Contract?
+  receipts             Receipt[]
+  deliveries           MaterialDelivery[]
+}
+
+enum ContractStatus {
+  PENDING
+  SIGNED
+  FINISHED
+}
+
+model Contract {
+  id              String         @id @default(cuid())
+  contract_id     String         @unique
+  project_id      String         @unique
+  supplier        String
+  total_price     Float
+  duration        Int            // in months
+  submission_date DateTime
+  signed_date     DateTime?      // Setting this triggers Project ACTIVE status
+  status          ContractStatus @default(PENDING)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  project         Project        @relation(fields: [project_id], references: [id])
+  workerAssignments WorkerAssignment[]
+}
+
+model Receipt {
+  id           String   @id @default(cuid())
+  receipt_id   String   @unique
+  project_id   String
+  month        Int      // 1-12
+  year         Int
+  date         DateTime
+  global_price Float
+  is_validated Boolean  @default(false) // If true, receipt is LOCKED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  project      Project   @relation(fields: [project_id], references: [id])
+  tasks        Task[]
+  payments     Payment[]
+
+  @@unique([project_id, month, year])
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  receipt_id    String
+  amount        Float
+  payment_date  DateTime
+  method        String   // Bank Transfer, Check, Cash
+  reference     String   @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  receipt       Receipt  @relation(fields: [receipt_id], references: [id])
+}
+
+model MaterialDelivery {
+  id            String   @id @default(cuid())
+  project_id    String
+  reference     String   @unique
+  description   String
+  quantity      Float
+  unit          String   // kg, meters, units, etc.
+  delivery_date DateTime
+  status        String   @default("DELIVERED") // DELIVERED, PENDING, RETURNED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  project       Project  @relation(fields: [project_id], references: [id])
+}
+
+model Task {
+  id                     String   @id @default(cuid())
+  receipt_id             String
+  task_name              String
+  task_price             Float
+  progression_percentage Int      // 0-100
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  receipt                Receipt  @relation(fields: [receipt_id], references: [id], onDelete: Cascade)
+}
+
+enum UserRole {
+  ADMIN
+  VIEWER
+}
+
+model User {
+  id       String   @id @default(cuid())
+  username String   @unique
+  password String
+  role     UserRole @default(VIEWER)
+}
+
+model Worker {
+  id        String   @id @default(cuid())
+  firstName String
+  lastName  String
+  position  String
+  phone     String?
+  email     String?
+  dailyRate Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  assignments WorkerAssignment[]
+}
+
+model WorkerAssignment {
+  id         String   @id @default(cuid())
+  worker     Worker   @relation(fields: [workerId], references: [id])
+  workerId   String
+  contract   Contract @relation(fields: [contractId], references: [id])
+  contractId String
+  
+  startDate  DateTime
+  endDate    DateTime?
+  status     String   @default("ACTIVE") // ACTIVE, RELEASED
+  shiftPattern String @default("4x4") // 4 weeks on, 4 off
+  
+  // Rotation override fields
+  currentRotationStart DateTime?
+  currentRotationEnd   DateTime?
+  extendedPattern      String?
+  
+  attendances Attendance[]
+  salary      Salary?
+  
+  @@unique([workerId, contractId])
+}
+
+model Attendance {
+  id           String           @id @default(cuid())
+  assignment   WorkerAssignment @relation(fields: [assignmentId], references: [id])
+  assignmentId String
+  date         DateTime
+  status       String           // PRESENT, ABSENT, REST, TRAVEL
+  
+  @@unique([assignmentId, date])
+}
+
+model Salary {
+  id            String           @id @default(cuid())
+  assignment    WorkerAssignment @relation(fields: [assignmentId], references: [id])
+  assignmentId  String
+  totalDays     Int              // Total PRESENT days worked
+  dailyRate     Float            // Snapshot of daily rate at calculation time
+  totalAmount   Float            // totalDays * dailyRate
+  calculatedAt  DateTime         @default(now())
+  paidAt        DateTime?        // When payment was made
+  paymentMethod String?           // Bank Transfer, Check, Cash
+  paymentReference String?        @unique
+  notes         String?          @db.Text
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  
+  @@unique([assignmentId]) // One salary calculation per assignment
+}
